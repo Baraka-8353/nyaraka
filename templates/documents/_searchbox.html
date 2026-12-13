@@ -1,0 +1,11 @@
+<form class="search" action="{% url 'search' %}" method="get" role="search">
+  <div class="searchbox">
+    <input type="search" id="q" name="q" value="{{ q|default:'' }}" placeholder="{% if mode == 'title' %}Andika jina la nyaraka…{% else %}Andika neno au maneno muhimu…{% endif %}" autocomplete="off" aria-label="Tafuta nyaraka" required>
+    <button class="btn" type="submit">Tafuta</button>
+    <ul class="suggest" id="suggest" hidden data-url="{% url 'suggest' %}" data-detail="{% url 'document_detail' 0 %}"></ul>
+  </div>
+  <div class="modes">
+    <label><input type="radio" name="mode" value="keyword" {% if mode != 'title' %}checked{% endif %}> Neno muhimu (ndani ya maudhui)</label>
+    <label><input type="radio" name="mode" value="title" {% if mode == 'title' %}checked{% endif %}> Jina la nyaraka</label>
+  </div>
+</form>

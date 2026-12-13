@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block title %}Thibitisha kufuta{% endblock %}
+{% block content %}
+<h1>Futa {{ kind }}?</h1>
+<p>Unakaribia kufuta «<strong>{{ object }}</strong>». {% if kind == "nyaraka" %}Faili na rekodi ya utafutaji vitafutwa kabisa.{% else %}Nyaraka zilizo kwenye kundi hili zitabaki bila kundi.{% endif %} Hatua hii haiwezi kutenduliwa.</p>
+<form method="post">{% csrf_token %}
+  <div class="form-actions"><button class="btn danger" type="submit">Ndiyo, futa</button>
+  <a class="btn ghost" href="javascript:history.back()">Hapana, rudi</a></div>
+</form>
+{% endblock %}

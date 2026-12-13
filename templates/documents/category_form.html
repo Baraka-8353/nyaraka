@@ -1,0 +1,9 @@
+{% extends "base.html" %}
+{% block title %}{{ title }}{% endblock %}
+{% block content %}
+<h1>{{ title }}</h1>
+<form method="post" class="formcard">{% csrf_token %}
+  {% for field in form %}<p>{{ field.label_tag }}{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}{{ field.errors }}</p>{% endfor %}
+  <div class="form-actions"><button class="btn" type="submit">Hifadhi</button><a class="btn ghost" href="{% url 'category_list' %}">Ghairi</a></div>
+</form>
+{% endblock %}

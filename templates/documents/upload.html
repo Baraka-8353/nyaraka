@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block title %}Pakia nyaraka{% endblock %}
+{% block content %}
+<h1>Pakia nyaraka</h1>
+<p class="muted">Faili zinazokubaliwa: PDF na Word (.docx), hadi MB {{ max_mb }}. Mfumo utasoma maandishi, kupendekeza kundi, na kuiweka tayari kwa kutafutwa.</p>
+<form method="post" enctype="multipart/form-data" class="formcard">{% csrf_token %}
+  {{ form.non_field_errors }}
+  <div class="drop" id="drop" tabindex="0" role="button" aria-label="Chagua au buruta faili hapa">
+    <strong>Buruta faili hapa au bofya kuchagua</strong>
+    <div class="muted small">PDF au DOCX</div>
+    {{ form.file }}
+    <div id="fname"></div>
+  </div>
+  {{ form.file.errors }}
+  {% for field in form %}{% if field.name != 'file' %}
+    <p>{{ field.label_tag }}{{ field }}{% if field.help_text %}<span class="helptext">{{ field.help_text }}</span>{% endif %}{{ field.errors }}</p>
+  {% endif %}{% endfor %}
+  <div class="form-actions"><button class="btn" type="submit">Pakia na uchakate</button><a class="btn ghost" href="{% url 'document_list' %}">Ghairi</a></div>
+</form>
+{% endblock %}

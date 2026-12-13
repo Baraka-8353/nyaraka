@@ -1,0 +1,42 @@
+{% extends "base.html" %}
+{% block title %}Mwanzo{% endblock %}
+{% block content %}
+<section class="hero">
+  <h1>Pata nyaraka unayohitaji kwa sekunde</h1>
+  <p>Tafuta kwa neno lolote lililo ndani ya nyaraka, au kwa jina lake. Mfumo unaonyesha nyaraka zinazofanana zaidi na ulichotafuta kwanza.</p>
+  {% include "documents/_searchbox.html" %}
+</section>
+<div class="cols">
+  <section>
+    <h2>Nyaraka za hivi karibuni</h2>
+    {% if recent %}
+    <ul class="ruled">
+      {% for d in recent %}
+      <li>
+        <h3><a href="{{ d.get_absolute_url }}">{{ d.title }}</a></h3>
+        <div class="meta">
+          <span class="tag type">{{ d.get_file_type_display }}</span>
+          {% if d.category %}<span>{{ d.category }}</span>{% endif %}
+          {% if d.is_restricted %}<span class="tag sec">Siri</span>{% endif %}
+          <span>{{ d.created_at|date:"d M Y" }}</span>
+        </div>
+      </li>
+      {% endfor %}
+    </ul>
+    <p><a href="{% url 'document_list' %}">Ona nyaraka zote</a></p>
+    {% else %}
+    <div class="empty">Bado hakuna nyaraka.{% if can_upload %} <a href="{% url 'document_upload' %}">Pakia nyaraka ya kwanza</a>.{% endif %}</div>
+    {% endif %}
+  </section>
+  <aside class="side">
+    <div class="stat">{{ total }}</div>
+    <p class="muted">nyaraka zinazopatikana kwako</p>
+    <h2>Kwa kundi</h2>
+    <ul>
+      {% for c in by_category %}
+      <li><a href="{% url 'document_list' %}?category={{ c.category_id|default:'none' }}">{{ c.category__name|default:"Bila kundi" }}</a><span class="muted">{{ c.n }}</span></li>
+      {% empty %}<li class="muted">Hakuna makundi bado.</li>{% endfor %}
+    </ul>
+  </aside>
+</div>
+{% endblock %}

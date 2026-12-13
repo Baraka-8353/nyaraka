@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}Nyaraka{% endblock %}
+{% block content %}
+<h1>Nyaraka zote</h1>
+<form method="get" class="filters">
+  <div><label for="f_cat">Kundi</label>
+    <select id="f_cat" name="category"><option value="">Makundi yote</option><option value="none" {% if category == 'none' %}selected{% endif %}>Bila kundi</option>
+      {% for c in categories %}<option value="{{ c.pk }}" {% if category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}</select></div>
+  <div><label for="f_type">Aina</label>
+    <select id="f_type" name="type"><option value="">Zote</option><option value="pdf" {% if file_type == 'pdf' %}selected{% endif %}>PDF</option><option value="docx" {% if file_type == 'docx' %}selected{% endif %}>Word</option></select></div>
+  <button class="btn ghost" type="submit">Chuja</button>
+  {% if can_upload %}<a class="btn" style="margin-left:auto" href="{% url 'document_upload' %}">Pakia nyaraka</a>{% endif %}
+</form>
+{% if page_obj.object_list %}
+<table class="data">
+  <thead><tr><th>Jina</th><th>Kundi</th><th>Aina</th><th>Kurasa</th><th>Imepakiwa</th></tr></thead>
+  <tbody>
+  {% for d in page_obj %}
+  <tr>
+    <td><a href="{{ d.get_absolute_url }}">{{ d.title }}</a>{% if d.is_restricted %} <span class="tag sec">Siri</span>{% endif %}
+      {% if d.reference_number %}<div class="small muted">Kumb: {{ d.reference_number }}</div>{% endif %}</td>
+    <td>{{ d.category|default:"—" }}</td><td>{{ d.get_file_type_display }}</td><td>{{ d.page_count }}</td>
+    <td>{{ d.created_at|date:"d M Y" }}<div class="small muted">{{ d.uploaded_by.username|default:"—" }}</div></td>
+  </tr>
+  {% endfor %}
+  </tbody>
+</table>
+<nav class="pager" aria-label="Kurasa">
+  {% if page_obj.has_previous %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.previous_page_number }}">‹ Iliyopita</a>{% endif %}
+  <span>Ukurasa {{ page_obj.number }} wa {{ page_obj.paginator.num_pages }}</span>
+  {% if page_obj.has_next %}<a href="?{% if qs %}{{ qs }}&{% endif %}page={{ page_obj.next_page_number }}">Inayofuata ›</a>{% endif %}
+</nav>
+{% else %}<div class="empty">Hakuna nyaraka katika kichujio hiki.</div>{% endif %}
+{% endblock %}

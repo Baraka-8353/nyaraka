@@ -1,0 +1,36 @@
+{% load static %}<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}e-Nyaraka{% endblock %} · Mfumo wa Utafutaji wa Nyaraka</title>
+<link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap">
+    <a class="brand" href="{% url 'home' %}">e-Nyaraka<small>Mfumo wa Hifadhi na Utafutaji wa Nyaraka</small></a>
+    {% if user.is_authenticated %}
+    <nav aria-label="Menyu kuu">
+      <a href="{% url 'home' %}" {% if request.resolver_match.url_name == 'home' %}aria-current="page"{% endif %}>Mwanzo</a>
+      <a href="{% url 'search' %}" {% if request.resolver_match.url_name == 'search' %}aria-current="page"{% endif %}>Tafuta</a>
+      <a href="{% url 'document_list' %}" {% if request.resolver_match.url_name == 'document_list' %}aria-current="page"{% endif %}>Nyaraka</a>
+      {% if can_upload %}<a href="{% url 'document_upload' %}">Pakia</a><a href="{% url 'category_list' %}">Makundi</a>{% endif %}
+      {% if is_admin %}<a href="{% url 'user_list' %}">Watumiaji</a>{% endif %}
+      <span class="who">{{ user.get_full_name|default:user.username }}</span>
+      <a href="{% url 'password_change' %}">Nenosiri</a>
+      <form method="post" action="{% url 'logout' %}" style="display:inline">{% csrf_token %}<button class="linkbtn" type="submit">Toka</button></form>
+    </nav>
+    {% endif %}
+  </div>
+</header>
+<main>
+  <div class="wrap">
+    {% if messages %}<ul class="msgs" role="status">{% for m in messages %}<li class="{{ m.tags }}">{{ m }}</li>{% endfor %}</ul>{% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</main>
+<footer><div class="wrap">e-Nyaraka · Nyaraka za serikali zinahifadhiwa kidijitali na kupatikana kwa haraka.</div></footer>
+<script src="{% static 'js/app.js' %}" defer></script>
+</body>
+</html>

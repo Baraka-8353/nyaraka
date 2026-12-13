@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}Watumiaji{% endblock %}
+{% block content %}
+<h1>Watumiaji</h1>
+<form method="get" class="filters">
+  <div><label for="q">Tafuta mtumiaji</label><input type="search" id="q" name="q" value="{{ q }}" placeholder="Jina au idara"></div>
+  <button class="btn ghost" type="submit">Tafuta</button>
+  <a class="btn" href="{% url 'user_create' %}" style="margin-left:auto">Mtumiaji mpya</a>
+</form>
+<table class="data">
+  <thead><tr><th>Jina</th><th>Mtumiaji</th><th>Jukumu</th><th>Idara</th><th>Hali</th><th></th></tr></thead>
+  <tbody>
+  {% for u in users %}
+    <tr>
+      <td>{{ u.get_full_name|default:"—" }}</td><td>{{ u.username }}</td>
+      <td>{% if u.is_superuser %}Msimamizi (Admin){% else %}{{ u.profile.get_role_display }}{% endif %}</td>
+      <td>{{ u.profile.department|default:"—" }}</td>
+      <td>{% if u.is_active %}Inatumika{% else %}<span class="tag sec">Imezimwa</span>{% endif %}</td>
+      <td><a href="{% url 'user_edit' u.pk %}">Hariri</a></td>
+    </tr>
+  {% empty %}<tr><td colspan="6" class="muted">Hakuna watumiaji waliopatikana.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}

@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block title %}Tafuta{% if q %}: {{ q }}{% endif %}{% endblock %}
+{% block content %}
+<h1>Tafuta nyaraka</h1>
+{% include "documents/_searchbox.html" %}
+
+<form method="get" class="filters">
+  <input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="mode" value="{{ mode }}">
+  <div><label for="f_cat">Kundi</label>
+    <select id="f_cat" name="category"><option value="">Makundi yote</option>
+      {% for c in categories %}<option value="{{ c.pk }}" {% if category == c.pk|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>{% endfor %}
+    </select></div>
+  <div><label for="f_type">Aina ya faili</label>
+    <select id="f_type" name="type"><option value="">Zote</option>
+      <option value="pdf" {% if file_type == 'pdf' %}selected{% endif %}>PDF</option>
+      <option value="docx" {% if file_type == 'docx' %}selected{% endif %}>Word (DOCX)</option></select></div>
+  <button class="btn ghost" type="submit">Chuja</button>
+</form>
+
+{% if outcome %}
+  <p><strong>{{ outcome.total }}</strong> {% if outcome.total == 1 %}nyaraka imepatikana{% else %}nyaraka zimepatikana{% endif %} kwa «{{ q }}».
+     <span class="engine">Injini: {% if outcome.engine == 'elasticsearch' %}Elasticsearch (Lucene){% else %}hifadhidata (MySQL) — Elasticsearch haipatikani{% endif %}</span></p>
+  {% if outcome.results %}
+  <ol class="ruled">
+    {% for r in outcome.results %}
+    <li>
+      <h3><a href="{{ r.doc.get_absolute_url }}">{% if r.title_html %}{{ r.title_html }}{% else %}{{ r.doc.title }}{% endif %}</a></h3>
+      <div class="meta">
+        <span class="rel" title="Ukaribu na ulichotafuta"><i><b style="width:{{ r.percent }}%"></b></i>{{ r.percent }}%</span>
+        <span class="tag type">{{ r.doc.get_file_type_display }}</span>
+        {% if r.doc.category %}<span class="tag">{{ r.doc.category }}</span>{% endif %}
+        {% if r.doc.is_restricted %}<span class="tag sec">Siri</span>{% endif %}
+        {% if r.doc.reference_number %}<span>Kumb: {{ r.doc.reference_number }}</span>{% endif %}
+        <span>Kurasa {{ r.doc.page_count }}</span><span>{{ r.doc.created_at|date:"d M Y" }}</span>
+      </div>
+      {% for s in r.snippets %}<p class="snip">{{ s }}</p>{% endfor %}
+    </li>
+    {% endfor %}
+  </ol>
+  {% if outcome.pages > 1 %}
+  <nav class="pager" aria-label="Kurasa za matokeo">
+    {% if outcome.has_prev %}<a href="?q={{ q|urlencode }}&mode={{ mode }}&category={{ category|default:'' }}&type={{ file_type|default:'' }}&page={{ outcome.page|add:'-1' }}">‹ Iliyopita</a>{% endif %}
+    <span>Ukurasa {{ outcome.page }} wa {{ outcome.pages }}</span>
+    {% if outcome.has_next %}<a href="?q={{ q|urlencode }}&mode={{ mode }}&category={{ category|default:'' }}&type={{ file_type|default:'' }}&page={{ outcome.page|add:'1' }}">Inayofuata ›</a>{% endif %}
+  </nav>
+  {% endif %}
+  {% else %}
+  <div class="empty"><strong>Hakuna nyaraka iliyopatikana.</strong><br>Jaribu neno jingine, tumia maneno machache zaidi, au badilisha kutafuta kwa jina la nyaraka.</div>
+  {% endif %}
+{% else %}
+  <div class="empty">Andika neno au jina la nyaraka hapo juu kuanza kutafuta.</div>
+{% endif %}
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}Makundi{% endblock %}
+{% block content %}
+<h1>Makundi ya nyaraka</h1>
+{% if is_admin %}<p><a class="btn" href="{% url 'category_create' %}">Kundi jipya</a></p>{% endif %}
+<table class="data">
+  <thead><tr><th>Kundi</th><th>Maneno muhimu ya upangaji</th><th>Nyaraka</th>{% if is_admin %}<th></th>{% endif %}</tr></thead>
+  <tbody>
+  {% for c in categories %}
+  <tr><td><strong>{{ c.name }}</strong><div class="small muted">{{ c.description }}</div></td>
+      <td class="small">{{ c.keywords|truncatechars:110 }}</td>
+      <td><a href="{% url 'document_list' %}?category={{ c.pk }}">{{ c.n }}</a></td>
+      {% if is_admin %}<td><a href="{% url 'category_update' c.pk %}">Hariri</a> · <a href="{% url 'category_delete' c.pk %}">Futa</a></td>{% endif %}</tr>
+  {% empty %}<tr><td colspan="4" class="muted">Hakuna makundi bado.</td></tr>{% endfor %}
+  </tbody>
+</table>
+{% endblock %}
