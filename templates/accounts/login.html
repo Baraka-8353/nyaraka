@@ -5,7 +5,7 @@
   <h1>Ingia kwenye mfumo</h1>
   <p class="muted">Tumia jina la mtumiaji na nenosiri ulilopewa na msimamizi.</p>
   <form method="post">{% csrf_token %}
-    {% if form.non_field_errors %}<ul class="errorlist">{% for e in form.non_field_errors %}<li>Jina la mtumiaji au nenosiri si sahihi.</li>{% endfor %}</ul>{% endif %}
+    {% if form.non_field_errors %}<ul class="errorlist">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
     <label for="id_username">Jina la mtumiaji</label>
     <input type="text" name="username" id="id_username" autofocus autocomplete="username" required>
     <label for="id_password">Nenosiri</label>
@@ -13,5 +13,8 @@
     <input type="hidden" name="next" value="{{ next }}">
     <div class="form-actions"><button class="btn" type="submit">Ingia</button></div>
   </form>
+  <p style="text-align:center; margin-top:12px;">
+    <a href="{% url 'password_reset' %}">Umesahau password?</a>
+  </p>
 </div>
 {% endblock %}
